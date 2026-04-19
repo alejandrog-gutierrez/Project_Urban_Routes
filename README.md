@@ -1,128 +1,143 @@
-# Urban Routes – End-to-End UI Test Automation (Selenium, Python)
+# 🧪 Urban Routes – End-to-End UI Test Automation
+
+---
 
 ## Project Overview
 
-This project contains automated UI tests for **Urban Routes**, a web application that allows users to plan routes and request taxi services within a city.
+This project focuses on validating the **core taxi booking flow** of Urban Routes, a web application for route planning and ride requests.
 
-The goal of this project is to validate the **complete taxi booking workflow** using automated tests built with **Selenium WebDriver and Python**.
-
-The tests simulate real user behavior and verify that key features of the platform work correctly, including route configuration, service selection, user input validation, payment setup, and trip request.
+The automation suite simulates a complete user journey—from route setup to driver assignment—to ensure that the main business-critical workflow behaves correctly under normal conditions.
 
 ---
 
-## Key Skills Demonstrated
+## 🎯 Objective
 
-- **Selenium WebDriver (Python)** – Developed automated UI tests for a web-based ride booking application.
-- **End-to-End Test Automation** – Automated the full taxi request workflow including route configuration, service selection, user authentication, payment method setup, and trip request.
-- **Page Object Model (POM)** – Structured test automation using a modular design pattern to improve maintainability and code readability.
-- **UI Synchronization with Explicit Waits** – Implemented `WebDriverWait` and Expected Conditions to handle dynamic UI elements and improve test stability.
-- **Automated Form Interaction** – Tested user input fields such as phone number verification, confirmation codes, and driver message fields.
-- **Payment Workflow Testing** – Automated credit card data entry and validation during the booking process.
-- **Dynamic UI Element Testing** – Automated interactions with toggles, counters, and modal components.
-- **Test Data Separation** – Organized configuration and test data in a dedicated module (`data.py`) to improve test maintainability.
-- **Assertions for Functional Validation** – Implemented automated validations to confirm correct system behavior during each step of the workflow.
-- **Version Control with Git & GitHub** – Managed project versioning and repository structure.
+To design and implement an automated test suite using Selenium WebDriver and Python that verifies the stability and correctness of the end-to-end booking process.
 
 ---
 
-## Tech Stack
+## 🧠 Testing Strategy
 
-- **Python**
-- **Selenium WebDriver**
-- **PyCharm**
-- **Git**
-- **GitHub**
+The primary focus was the **happy path**, as it represents the main business-critical flow. Any failure in this sequence would prevent users from successfully completing a booking.
+
+The test flow includes multiple dependent steps (route → service selection → phone verification → payment → extras → request), making **state transitions and data persistence** key validation points.
+
+### Key priorities:
+- End-to-end flow completion
+- UI state changes after each interaction
+- Data persistence across steps
+- Handling dynamic elements (modals, delayed UI updates)
+
+Negative scenarios and edge cases were not prioritized in this iteration in order to first establish a stable baseline of the main flow.
 
 ---
 
-## Test Coverage
+## 🔗 Flow Dependencies
 
-The automated tests validate the following user workflow:
+The booking process includes several dependent interactions:
+
+- A payment method cannot be added without prior phone verification  
+- The “link” button in the payment modal activates only after the CVV field loses focus  
+
+These dependencies required:
+- Explicit waits for synchronization  
+- Simulation of real user behavior (e.g., focus changes using TAB or clicks)
+
+This reflects real-world UI behavior, where element availability depends on user interaction rather than static presence.
+
+---
+
+## 🚧 Out of Scope
+
+The following scenarios were intentionally excluded:
+
+- Invalid or malformed input data (e.g., incorrect phone or card details)  
+- Payment failure scenarios  
+- Network or timeout issues  
+- Multi-user scenarios  
+- Performance testing  
+
+This allowed the project to stay focused on validating the stability of the main user journey.
+
+---
+
+## 🧪 Test Coverage
+
+The automated tests validate the full booking workflow:
 
 ### Route Configuration
-- Set pickup location
-- Set destination
+- Set pickup and destination  
 
-### Taxi Service Selection
-- Select **Comfort** service
+### Service Selection
+- Select Comfort tariff  
 
-### User Authentication
-- Enter phone number
-- Handle confirmation code verification
+### User Verification
+- Enter phone number  
+- Handle confirmation code  
 
-### Payment Method
-- Add credit card details
-- Validate card input fields
+### Payment Setup
+- Add credit card details  
+- Validate input behavior  
 
-### Trip Configuration
-- Add message for the driver
-- Add additional trip options:
-  - Blanket and napkins
-  - Ice cream (2 units)
+### Trip Customization
+- Add driver message  
+- Select extras:
+  - Blanket and napkins  
+  - Ice cream (2 units)  
 
 ### Trip Request
-- Request taxi
-- Wait for driver assignment
+- Request taxi  
+- Wait for driver assignment  
 
 ---
 
-## Testing Concepts Demonstrated
+## ⚙️ Implementation Highlights
 
-- **UI Test Automation**
-- **Page Object Model (POM)**
-- **Explicit Waits for UI synchronization**
-- **End-to-End Functional Testing**
-- **Automated UI interactions**
-- **Assertions for validation of expected behavior**
+- **Page Object Model (POM):** Separation of locators, actions, and tests for maintainability  
+- **Explicit Waits:** Improved stability when handling dynamic UI elements  
+- **Reusable Methods:** Encapsulated interactions for cleaner test logic  
+- **Test Data Separation:** Centralized configuration in `data.py`  
 
 ---
 
-## Project Structure
+## ⚠️ Challenges
 
+One of the main challenges was identifying **stable locators in a dynamic UI**, where elements frequently changed state.
 
-urban-routes-selenium-tests
-
-data.py
-main.py
-README.md
-
-
-**data.py** – Contains test data and configuration values such as URL, phone number, and payment information.
-
-**main.py** – Contains automated test cases and page interaction methods using Selenium.
-
-**README.md** – Project documentation.
+To address this:
+- Different locator strategies were evaluated  
+- Explicit waits were used to ensure element readiness  
+- Priority was given to reliability over simplicity  
 
 ---
 
-## How to Run the Tests
+## 📈 Improvements / Future Work
 
-### 1. Clone the repository
+- Expand coverage to negative and edge case scenarios  
+- Improve locator resilience  
+- Refactor wait logic into reusable utilities  
+- Introduce broader test data variation  
 
+---
 
+## 🛠️ Tech Stack
+
+- Python  
+- Selenium WebDriver  
+- Pytest  
+- Git / GitHub  
+
+---
+
+## ▶️ How to Run
+## ▶️ How to Run
+
+##bash
 git clone https://github.com/alejandrog-gutierrez/Project_Urban_Routes.git
-
-
-### 2. Install dependencies
-
-
 pip install selenium
-
-
-### 3. Run the tests
-
-
 python main.py
 
+##👤 Author
 
-Selenium will automatically open the browser and execute the automated tests.
-
----
-
-## Author
-
-**Alejandro Gutiérrez**
-
-QA Automation student at **TripleTen**.
-
-This project was developed as part of the **TripleTen QA Automation training program** and demonstrates practical experience with Selenium-based UI test automation and end-to-end testing of a web application.
+Alejandro Gutiérrez
+QA Automation (Junior)
