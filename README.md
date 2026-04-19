@@ -130,7 +130,6 @@ To address this:
 ---
 
 ## ▶️ How to Run
-## ▶️ How to Run
 
 ##bash
 git clone https://github.com/alejandrog-gutierrez/Project_Urban_Routes.git
