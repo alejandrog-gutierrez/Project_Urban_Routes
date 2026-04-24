@@ -5,13 +5,8 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 
-
-# no modificar
+#This helper simulates a code generated through SMS for the verfification process
 def retrieve_phone_code(driver) -> str:
-    """Este código devuelve un número de confirmación de teléfono y lo devuelve como un string.
-    Utilízalo cuando la aplicación espere el código de confirmación para pasarlo a tus pruebas.
-    El código de confirmación del teléfono solo se puede obtener después de haberlo solicitado en la aplicación."""
-
     import json
     import time
     from selenium.common import WebDriverException
@@ -33,13 +28,11 @@ def retrieve_phone_code(driver) -> str:
                             "Utiliza 'retrieve_phone_code' solo después de haber solicitado el código en tu aplicación.")
         return code
 
-
+#Page object locators
 class UrbanRoutesPage:
     from_field = (By.ID, 'from')
     to_field = (By.ID, 'to')
     order_taxi_button = (By.XPATH, '//button[normalize-space()="Pedir un taxi"]')
-
-#Localizadores de la página Urban Routes
     select_comfort = (By.XPATH, '//div[@class="tcard-icon"]//img[@alt="Comfort"]')
     select_phone_number = (By.XPATH, '//div[@class="np-text"]')
     input_phone_number = (By.XPATH, '//label[@for="phone"]')
@@ -64,18 +57,16 @@ class UrbanRoutesPage:
     order_taxi_trip = (By.XPATH, '//*[@id="root"]/div/div[3]/div[4]/button')
     driver_from_list = (By.XPATH, '//*[@id="root"]/div/div[5]/div[2]/div[2]/div[1]/div[1]/div[2]')
 
-
+#Methods for the locators of the page
     def __init__(self, driver):
         self.driver = driver
 
     def set_from(self, from_address):
         from_field = WebDriverWait(self.driver,3).until(expected_conditions.visibility_of_element_located(self.from_field))
-        #self.driver.find_element(*self.from_field).send_keys(from_address)
         from_field.send_keys(from_address)
 
     def set_to(self, to_address):
         to_field = WebDriverWait(self.driver,3).until(expected_conditions.visibility_of_element_located(self.to_field))
-        #self.driver.find_element(*self.to_field).send_keys(to_address)
         to_field.send_keys(to_address)
 
     def get_from(self):
@@ -84,7 +75,6 @@ class UrbanRoutesPage:
     def get_to(self):
         return self.driver.find_element(*self.to_field).get_property('value')
 
-#Métodos que utilizan lo localizadores de Urban Routes
     def set_route(self, address_from, address_to):
         self.set_from(address_from)
         self.set_to(address_to)
@@ -96,12 +86,6 @@ class UrbanRoutesPage:
     def set_comfort(self):
         WebDriverWait(self.driver, 3).until(expected_conditions.visibility_of_element_located(self.select_comfort))
         self.driver.find_element(*self.select_comfort).click()
-
-#Algunos métodos terminaron no usándose pero los dejé como comentarios para no borrar el código
-#para futuras referencias :)
-
-    # def get_comfort_status(self):
-    #     return self.driver.find_element(self.select_comfort)
 
     def start_phone_number_field(self):
         WebDriverWait(self.driver, 3).until(expected_conditions.visibility_of_element_located(self.select_phone_number))
@@ -119,16 +103,10 @@ class UrbanRoutesPage:
         WebDriverWait(self.driver, 3).until(expected_conditions.visibility_of_element_located(self.confirm_phone_number))
         self.driver.find_element(*self.confirm_phone_number).click()
 
-    # def select_confirmation_code_input(self):
-    #     WebDriverWait(self.driver, 3).until(expected_conditions.visibility_of_element_located(self.select_confirmation_code_field))
-    #     self.driver.find_element(*self.select_confirmation_code_field).click()
-
-
     def input_confirm_code(self):
         confirmation_code = retrieve_phone_code(self.driver)
         code_field = self.driver.find_element(*self.confirmation_code_field_input)
         code_field.send_keys(confirmation_code)
-
 
     def set_confirmation_code_button(self):
         WebDriverWait(self.driver, 3).until(expected_conditions.visibility_of_element_located(self.confirmation_code_button))
@@ -175,15 +153,11 @@ class UrbanRoutesPage:
         WebDriverWait(self.driver, 3).until(expected_conditions.visibility_of_element_located(self.comment_for_driver))
         self.driver.find_element(*self.comment_for_driver).send_keys(comment)
 
-    # def display_requirements(self):
-    #     WebDriverWait(self.driver, 3).until(expected_conditions.visibility_of_element_located(self.requirements_button))
-    #     self.driver.find_element(*self.requirements_button).click()
-
     def select_blanket_and_napkins(self):
         WebDriverWait(self.driver, 3).until(expected_conditions.visibility_of_element_located(self.add_blanket_and_napkins))
         self.driver.find_element(*self.add_blanket_and_napkins).click()
 
-#Loop para que "ice cream" se presione 2 veces, me sentí orgulloso de esta solución :)
+#Loop for ice cream, felt quite proud of this lol
     def add_ice_cream_to_trip(self):
         WebDriverWait(self.driver, 3).until(expected_conditions.visibility_of_element_located(self.select_icecream))
         ice_cream_button = self.driver.find_element(*self.select_icecream)
@@ -200,7 +174,7 @@ class UrbanRoutesPage:
         WebDriverWait(self.driver, 17).until(expected_conditions.visibility_of_element_located(self.driver_from_list))
         self.driver.find_element(*self.driver_from_list).click()
 
-#Métodos con función de correr scripts de Java
+#Methods that make actions on the page (scroll, etc)
     def scroll_to_payment_method(self):
         element = self.driver.find_element(*self.payment_method)
         self.driver.execute_script("arguments[0].scrollIntoView();", element)
@@ -230,12 +204,12 @@ class TestUrbanRoutes:
 
     @classmethod
     def setup_class(cls):
-        # no lo modifiques, ya que necesitamos un registro adicional habilitado para recuperar el código de confirmación del teléfono
         from selenium.webdriver import ChromeOptions
         options = ChromeOptions()
         options.set_capability("goog:loggingPrefs", {"performance": "ALL"})
         cls.driver = webdriver.Chrome(options=options)
 
+    #Tests
     def test_set_route(self):
         self.driver.get(data.urban_routes_url)
         routes_page = UrbanRoutesPage(self.driver)
@@ -245,7 +219,6 @@ class TestUrbanRoutes:
         assert routes_page.get_from() == address_from
         assert routes_page.get_to() == address_to
 
-#Pruebas diseñadas por mí, el estudiante
     def test_comfort_mode(self):
         routes_page = UrbanRoutesPage(self.driver)
         routes_page.order_taxi()
